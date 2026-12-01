@@ -21,11 +21,9 @@ jobs:
 
       - run: npm ci
 
-      # main の npm run build は監視を開始するため、CI では同じ入口を一度だけビルドする。
       - name: Build and verify CSS
         run: |
-          node_modules/.bin/esbuild src/yapr.css --bundle --outfile=dist/yapr.css
-          node_modules/.bin/esbuild src/yapr.css --bundle --minify --outfile=dist/yapr.min.css
+          npm run build
           test -s dist/yapr.css
           test -s dist/yapr.min.css
 
